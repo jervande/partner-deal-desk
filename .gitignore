@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+traces/
+.env
+*.log
+evals/results/*.json
+!evals/results/TEMPLATE-*.json
+!evals/results/example-*.json

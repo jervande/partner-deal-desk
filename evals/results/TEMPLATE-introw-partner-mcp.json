@@ -1,0 +1,67 @@
+{
+  "suite": "introw-partner-mcp",
+  "model": "Claude (Desktop app) - fill in model name",
+  "date": "YYYY-MM-DD",
+  "results": [
+    {
+      "id": "A01",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A02",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A03",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A04",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A05",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A06",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A07",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A08",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A09",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A10",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A11",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "A12",
+      "pass": null,
+      "notes": ""
+    }
+  ]
+}

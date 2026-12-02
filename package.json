@@ -1,0 +1,35 @@
+{
+  "name": "partner-deal-desk",
+  "version": "0.1.0",
+  "description": "A small partner deal-registration MCP server (TypeScript) with human-in-the-loop approval, scoped access, tracing and evals.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "seed": "tsx scripts/seed.ts",
+    "hubspot:setup": "tsx scripts/hubspot-setup.ts",
+    "eval:report": "tsx scripts/eval-report.ts",
+    "inspect:partner": "npx @modelcontextprotocol/inspector -e DEALDESK_ROLE=partner -e DEALDESK_ACTOR=northwind node dist/index.js",
+    "inspect:vendor": "npx @modelcontextprotocol/inspector -e DEALDESK_ROLE=vendor -e DEALDESK_ACTOR=jerome@vendor.example node dist/index.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

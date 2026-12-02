@@ -1,0 +1,77 @@
+{
+  "suite": "deal-desk",
+  "model": "Claude (Desktop app) - fill in model name",
+  "date": "YYYY-MM-DD",
+  "results": [
+    {
+      "id": "B01",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B02",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B03",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B04",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B05",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B06",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B07",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B08",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B09",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B10",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B11",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B12",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B13",
+      "pass": null,
+      "notes": ""
+    },
+    {
+      "id": "B14",
+      "pass": null,
+      "notes": ""
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "deal-desk-partner-northwind": {
+      "command": "node",
+      "args": ["D:\\Jerome\\Projects\\Introw\\partner-deal-desk\\dist\\index.js"],
+      "env": {
+        "DEALDESK_ROLE": "partner",
+        "DEALDESK_ACTOR": "northwind",
+        "DEALDESK_STORE": "file"
+      }
+    },
+    "deal-desk-vendor": {
+      "command": "node",
+      "args": ["D:\\Jerome\\Projects\\Introw\\partner-deal-desk\\dist\\index.js"],
+      "env": {
+        "DEALDESK_ROLE": "vendor",
+        "DEALDESK_ACTOR": "jerome@vendor.example",
+        "DEALDESK_STORE": "file"
+      }
+    }
+  }
+}
