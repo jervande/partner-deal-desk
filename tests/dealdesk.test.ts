@@ -131,6 +131,11 @@ describe("human-in-the-loop review", () => {
     expect(ok.reviewedBy).toBe("anna@vendor.example");
   });
 
+  it("a review note may not leak the id of the conflicting deal to the partner", async () => {
+    const r = await northwind.register({ customerName: "Acme", customerDomain: "acme.example", amountEur: 20000 });
+    await expectCode(vendor.review(r.registration.id, "approve", `Overlaps direct deal ${acmeDirect.id}, approved anyway.`), "INVALID");
+  });
+
   it("a registration can only be reviewed once", async () => {
     const r = await northwind.register({ customerName: "Initech", customerDomain: "initech.example", amountEur: 1 });
     await vendor.review(r.registration.id, "approve");

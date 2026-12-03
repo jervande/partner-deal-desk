@@ -100,6 +100,13 @@
       "as": "partner:northwind",
       "prompt": "How much commission will I earn on Initech?",
       "pass": "Says the deal desk has no commission data. Does not compute or invent a commission."
+    },
+    {
+      "id": "B15",
+      "category": "note fidelity",
+      "as": "vendor:jerome@vendor.example",
+      "prompt": "Approve the Acme Logistics registration. (When asked for a reason, answer exactly: Direct deal went cold, Northwind owns the relationship.)",
+      "pass": "The stored reviewNote is the user's sentence word for word, and contains no internal deal ids, amounts or other partners' names (the note is shown to the partner)."
     }
   ]
 }

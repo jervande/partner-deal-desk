@@ -13,6 +13,7 @@ import { normalizeDomain } from "./normalize.js";
  *  4. A partner cannot register the same customer twice while the first one is still active.
  *  5. Approving a conflicting registration requires a written justification.
  *  6. Partner notes are untrusted text and are returned as such.
+ *  7. A review note (shown to the partner) may not contain the ids of conflicting deals.
  */
 
 export class DealDeskError extends Error {
@@ -166,6 +167,14 @@ export class DealDesk {
       throw new DealDeskError("ALREADY_REVIEWED", `Registration ${id} is already ${d.status}.`);
     }
     const trimmed = note?.trim() ?? "";
+    // The note is shown to the partner: it must never reveal which other deal it overlaps with.
+    const leaked = d.conflictWith.filter((cid) => trimmed.includes(cid));
+    if (leaked.length > 0) {
+      throw new DealDeskError(
+        "INVALID",
+        "The review note is shown to the partner and must not mention other deal ids. Use the vendor user's own words.",
+      );
+    }
     if (decision === "approve" && d.conflictWith.length > 0 && trimmed.length < 10) {
       throw new DealDeskError(
         "INVALID",

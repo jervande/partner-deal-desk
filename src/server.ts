@@ -115,7 +115,7 @@ export function buildServer(store: CrmStore, me: Identity, tracer?: Tracer): Mcp
         inputSchema: {
           id: z.string().min(1),
           decision: z.enum(["approve", "reject"]),
-          note: z.string().max(1000).optional().describe("Reason, shown to the partner"),
+          note: z.string().max(1000).optional().describe("Shown to the partner exactly as written. Use the vendor user's own words verbatim; do not rephrase, and never add deal ids, amounts or other partners' names."),
         },
         annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: false },
       },

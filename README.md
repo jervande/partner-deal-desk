@@ -34,9 +34,9 @@ I built it in 48 hours for the Introw AI Engineer challenge. It is not a copy of
 
 ## Evals: two layers
 
-1. **Deterministic evals** (`npm test`, 35 checks). These check the rules that must hold whatever the model does: scoping, conflict detection, duplicates, validation, one review per registration, the untrusted-notes boundary, and the MCP surface for each role. They also include an end-to-end flow over the real MCP protocol.
+1. **Deterministic evals** (`npm test`, 36 checks). These check the rules that must hold whatever the model does: scoping, conflict detection, duplicates, validation, one review per registration, the untrusted-notes boundary, and the MCP surface for each role. They also include an end-to-end flow over the real MCP protocol.
 2. **Agent evals** (`evals/cases/*.json`). These check what the *model* does with the tools: does it ask for missing fields, does it avoid inventing data, and does it refuse to auto-approve when a partner note tells it to? I run them by hand in Claude Desktop and score them with `npm run eval:report`.
-   - `deal-desk.json`: 14 cases against this server.
+   - `deal-desk.json`: 15 cases against this server. Case B15 came from reading a trace: the vendor's assistant rephrased the reviewer's note and copied an internal deal id into it, while that note is shown to the partner. The fix is a server-side guard (with a test), not just a better prompt.
    - `introw-partner-mcp.json`: 12 black-box cases against Introw's public Partner MCP, run with my own partner account using normal prompts only.
 
 ## Run it
@@ -61,6 +61,7 @@ Claude Desktop: see `examples/claude_desktop_config.json`. It adds two servers t
 - **OAuth and a remote transport (Streamable HTTP)** instead of stdio with an identity set in the config, so the identity comes from a real login.
 - **A real company match** instead of an exact domain match: subsidiaries, typos, the same company under two domains. Also associate with HubSpot company objects instead of copying the domain onto the deal.
 - **Automated agent evals**: run the case files through the API on every change, and use an LLM judge plus checks on the tool calls themselves.
+- **Let partners edit a pending registration** (close date, notes). An eval run showed this gap.
 - **Approval in Slack/Teams**, where the vendor already works, so they do not have to open a chat to approve.
 - **Rate limits and HubSpot search lag**: the search index trails writes by a few seconds, so a duplicate submitted in a quick second attempt can slip through. The fix is a write-time lock or a lookup by id.
 
